@@ -67,6 +67,7 @@ Tidak ada data pribadi pada ke-20 kolom. Setiap baris adalah satu listing laptop
 ├── .gitattributes            akhir baris CSV dipertahankan agar checksum konsisten
 ├── data_dictionary.md
 ├── AI_usage_log.md
+├── cleaning_log.md           template starter kit (diisi mulai M2)
 ├── data/
 │   ├── raw/                  data asli, tidak pernah diubah (laptopPrice_1100.csv)
 │   └── processed/            hasil pembersihan (diisi di M2)
@@ -86,7 +87,7 @@ Tidak ada data pribadi pada ke-20 kolom. Setiap baris adalah satu listing laptop
 
 ## Cara menjalankan
 
-Tahap M1 belum punya notebook analisis; kelima notebook masih berupa template dari starter kit. Langkah di bawah berlaku saat notebook sudah diisi.
+Tahap M1 belum punya notebook analisis; kelima notebook dan `cleaning_log.md` masih berupa template dari starter kit. Langkah di bawah berlaku saat notebook sudah diisi.
 
 ```bash
 git clone https://github.com/Viaaannn/Kerasss-TIM-EDA.git
@@ -128,4 +129,4 @@ Tugas M1: Koordinator membuat repositori dan mengunggah ke LMS; Data engineer me
 - Satuan harga belum dipastikan (kemungkinan rupee India). Lihat `data_dictionary.md`.
 - 277 dari 1.100 baris (25,2%) adalah baris buatan bertanda `is_synthetic = 1`; rincian prosedur pembuatannya belum terdokumentasi.
 - Penggunaan AI generatif dicatat di [`AI_usage_log.md`](AI_usage_log.md).
-- Riwayat keputusan pembersihan (`cleaning_log.md`) akan dibuat mulai M2.
+- Riwayat keputusan pembersihan (`cleaning_log.md`) masih berupa template starter kit dan akan diisi mulai M2.
