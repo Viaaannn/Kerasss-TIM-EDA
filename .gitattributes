@@ -1,0 +1,3 @@
+# Jangan konversi akhir baris berkas CSV (LF/CRLF) agar checksum SHA-256
+# data/raw/laptopPrice_1100.csv sama di Windows, Linux, dan macOS.
+*.csv -text
