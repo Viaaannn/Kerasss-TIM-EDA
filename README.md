@@ -77,10 +77,10 @@ Berkas asli dari Kaggle berukuran 823 baris × 19 kolom; 823 baris itu sudah div
 
 ### Ringkasan hasil M5
 
-- **Notebook analisis lanjut** (`notebooks/05_advanced.ipynb`, 30 sel: 15 kode, 15 markdown): regresi eksploratif (`Price ~ ssd`: R² = 0,397; `log10(Price) ~ RAM + SSD + HDD + GPU`: R² = 0,587, adjusted 0,586), KMeans pada empat fitur spesifikasi yang diskalakan (k = 3; silhouette 0,478; tiga cluster: HDD ekonomis 254, SSD menengah 605, SSD atas 220; χ² terhadap kelompok harga = 292,72; p = 4,0e-62), dan PCA (2 komponen = 74,4% ragam; PC1 "kapasitas modern" ρ = 0,714 dengan harga vs PC2 0,192). Bagian deret waktu dihapus karena dataset tidak punya kolom waktu. Semua teknik diulang tanpa baris sintetis.
-- **Gambar M5 (grayscale murni, 7 PNG):** `m5_regresi_ssd_residual.png`, `m5_regresi_multivariat.png`, `m5_cluster_pilih_k.png`, `m5_cluster_profil.png`, `m5_cluster_vs_harga.png`, `m5_pca_scree.png`, `m5_pca_loading.png`.
-- **Laporan EDA akhir** ([`reports/Laporan_EDA_M5.pdf`](reports/Laporan_EDA_M5.pdf)): 9 halaman (8 halaman badan + 1 lampiran) mengikuti delapan bagian `PANDUAN_Struktur_Laporan_EDA.docx` - ringkasan, latar dan pertanyaan, data dan penyiapan, metode, tiga temuan (masing-masing satu grafik eksplanatori, satu paragraf, dan satu kalimat cara pemeriksaan), keterbatasan tiga jenis (cakupan, data, kesimpulan), rekomendasi dengan ukuran keberhasilan, dan lampiran. Memuat 5 grafik di badan dan 12 tabel.
-- **Slide presentasi akhir** ([`reports/Slide_Presentasi_Akhir_M5.pdf`](reports/Slide_Presentasi_Akhir_M5.pdf)): 15 slide 16:9 grayscale murni (posisi M5, pertanyaan, data, metode, tiga temuan, analisis lanjut, verifikasi KNIME, kepekaan, keterbatasan, rekomendasi, reproduktibilitas, penutup).
+- **Notebook analisis lanjut** (`notebooks/05_advanced.ipynb`, 35 sel: 18 kode, 17 markdown): regresi eksploratif (`Price ~ ssd`: R² = 0,397; `log10(Price) ~ RAM + SSD + HDD + GPU`: R² = 0,587, adjusted 0,586), KMeans pada empat fitur spesifikasi yang diskalakan (k = 3; silhouette 0,478; tiga cluster: HDD ekonomis 254, SSD menengah 605, SSD atas 220; χ² terhadap kelompok harga = 292,72; p = 4,0e-62), dan PCA (2 komponen = 74,4% ragam; PC1 "kapasitas modern" ρ = 0,714 dengan harga vs PC2 0,192). Bagian deret waktu dihapus karena dataset tidak punya kolom waktu. Semua teknik diulang tanpa baris sintetis, dan bagian 6 menghasilkan kelima gambar laporan M5.
+- **Gambar M5 (10 PNG berwarna):** analisis `m5_regresi_ssd_residual.png`, `m5_regresi_multivariat.png`, `m5_cluster_pilih_k.png`, `m5_cluster_profil.png`, `m5_cluster_vs_harga.png`, `m5_pca_scree.png`, `m5_pca_loading.png`; gambar laporan `m5_warna_p1_profil.png`, `m5_warna_p3_rating.png`, `m5_warna_p4_tambahan.png`. Teks dan tabel dokumen tetap hitam-putih; hanya gambar M5 yang berwarna (M1-M4 tetap sepenuhnya hitam-putih).
+- **Laporan EDA akhir** ([`reports/Laporan_EDA_M5.pdf`](reports/Laporan_EDA_M5.pdf)): 9 halaman (8 halaman badan + 1 lampiran) mengikuti delapan bagian `PANDUAN_Struktur_Laporan_EDA.docx` - ringkasan, latar dan pertanyaan, data dan penyiapan, metode, tiga temuan (masing-masing satu grafik eksplanatori, satu paragraf, dan satu kalimat cara pemeriksaan), keterbatasan tiga jenis (cakupan, data, kesimpulan), rekomendasi dengan ukuran keberhasilan, dan lampiran. Memuat 5 grafik berwarna di badan dan 12 tabel.
+- **Slide presentasi akhir** ([`reports/Slide_Presentasi_Akhir_M5.pdf`](reports/Slide_Presentasi_Akhir_M5.pdf)): 15 slide 16:9 berwarna (posisi M5, pertanyaan, data, metode, tiga temuan, analisis lanjut, verifikasi KNIME, kepekaan, keterbatasan, rekomendasi, reproduktibilitas, penutup).
 
 **`data/raw/` tidak boleh diubah.** Berkas `laptopPrice_1100.csv` tidak boleh diedit, ditimpa, dirapikan, atau diganti namanya. Semua perubahan ditulis sebagai kode di notebook dan hasilnya disimpan ke `data/processed/`. Siapa pun bisa memeriksa bahwa berkas masih asli dengan mencocokkan checksum:
 
@@ -126,7 +126,7 @@ Tidak ada data pribadi pada ke-20 kolom mentah maupun 22 kolom bersih. Setiap ba
 │   ├── Slide_Progres_M3.pdf  slide presentasi progres M3 (18 slide, 16:9, grayscale)
 │   ├── Catatan_Perbandingan_Python_vs_KNIME_M4.pdf  catatan perbandingan M4 (3 halaman, grayscale)
 │   ├── Laporan_EDA_M5.pdf   laporan EDA akhir M5 (8 halaman + lampiran, grayscale)
-│   ├── Slide_Presentasi_Akhir_M5.pdf  slide presentasi akhir M5 (15 slide, 16:9, grayscale)
+│   ├── Slide_Presentasi_Akhir_M5.pdf  slide presentasi akhir M5 (15 slide, 16:9, berwarna)
 │   └── figures/              gambar grayscale untuk notebook/laporan M2 (m2_*.png), M3 (m3_*.png), M4 (m4_*.png) dan M5 (m5_*.png)
 └── latihan_individu/         arsip praktikum P02–P05 tiap anggota (bukan data proyek)
 ```
@@ -187,5 +187,6 @@ Tugas M3: Koordinator memimpin penyusunan notebook EDA tahap 1, presentasi progr
 - Template resmi `TEMPLATE_Data_Quality_Report.docx` dan `cek_m2.py` tidak tersedia di folder proyek/FileFilenua saat pengerjaan; struktur laporan disusun mengikuti PANDUAN M2 dan validasi dilakukan dengan `assert` di `02_cleaning.ipynb`.
 - Seluruh gambar M3 dan slide `reports/Slide_Progres_M3.pdf` (PDF 16:9, 18 halaman) memakai palet grayscale murni (R = G = B) agar konsisten dengan dokumen M2.
 - Workflow KNIME M4 memakai path relatif (`knime.workflow.data`) sehingga dapat dipindahkan ke komputer lain; data masukan berada di dalam folder workflow dan berkas `data/raw/` tetap tidak tersentuh. Tangkapan layar workflow dan catatan perbandingan M4 juga grayscale murni.
+- Laporan dan slide M5 memakai **gambar berwarna**, sedangkan teks dan tabelnya tetap hitam-putih; dokumen M1-M4 tidak diubah dan tetap sepenuhnya hitam-putih.
 - Penggunaan AI generatif dicatat di [`AI_usage_log.md`](AI_usage_log.md).
 - Riwayat keputusan pembersihan selengkapnya ada di [`cleaning_log.md`](cleaning_log.md).
