@@ -45,6 +45,7 @@ Dataset tidak punya kolom tanggal, jadi "periode" berarti satu waktu pengambilan
 | Catatan perbandingan M4 | [`reports/Catatan_Perbandingan_Python_vs_KNIME_M4.pdf`](reports/Catatan_Perbandingan_Python_vs_KNIME_M4.pdf) |
 | Laporan EDA M5 | [`reports/Laporan_EDA_M5.pdf`](reports/Laporan_EDA_M5.pdf) |
 | Slide presentasi akhir M5 | [`reports/Slide_Presentasi_Akhir_M5.pdf`](reports/Slide_Presentasi_Akhir_M5.pdf) |
+| Pembagian slide & catatan pembicara M5 | [`reports/Catatan_Pembicara_M5.pdf`](reports/Catatan_Pembicara_M5.pdf) |
 | Kamus data | [`data_dictionary.md`](data_dictionary.md) |
 | Catatan pembersihan | [`cleaning_log.md`](cleaning_log.md) |
 
@@ -81,6 +82,7 @@ Berkas asli dari Kaggle berukuran 823 baris × 19 kolom; 823 baris itu sudah div
 - **Gambar M5 (10 PNG berwarna):** analisis `m5_regresi_ssd_residual.png`, `m5_regresi_multivariat.png`, `m5_cluster_pilih_k.png`, `m5_cluster_profil.png`, `m5_cluster_vs_harga.png`, `m5_pca_scree.png`, `m5_pca_loading.png`; gambar laporan `m5_warna_p1_profil.png`, `m5_warna_p3_rating.png`, `m5_warna_p4_tambahan.png`. Teks dan tabel dokumen tetap hitam-putih; hanya gambar M5 yang berwarna (M1-M4 tetap sepenuhnya hitam-putih).
 - **Laporan EDA akhir** ([`reports/Laporan_EDA_M5.pdf`](reports/Laporan_EDA_M5.pdf)): 9 halaman (8 halaman badan + 1 lampiran) mengikuti delapan bagian `PANDUAN_Struktur_Laporan_EDA.docx` - ringkasan, latar dan pertanyaan, data dan penyiapan, metode, tiga temuan (masing-masing satu grafik eksplanatori, satu paragraf, dan satu kalimat cara pemeriksaan), keterbatasan tiga jenis (cakupan, data, kesimpulan), rekomendasi dengan ukuran keberhasilan, dan lampiran. Memuat 5 grafik berwarna di badan dan 12 tabel.
 - **Slide presentasi akhir** ([`reports/Slide_Presentasi_Akhir_M5.pdf`](reports/Slide_Presentasi_Akhir_M5.pdf)): 15 slide 16:9 berwarna (posisi M5, pertanyaan, data, metode, tiga temuan, analisis lanjut, verifikasi KNIME, kepekaan, keterbatasan, rekomendasi, reproduktibilitas, penutup).
+- **Pembagian slide & catatan pembicara** ([`reports/Catatan_Pembicara_M5.pdf`](reports/Catatan_Pembicara_M5.pdf)): pembagian 15 slide untuk empat pembicara, catatan per slide, pembagian demo notebook, dan siapa menjawab apa saat tanya jawab.
 
 **`data/raw/` tidak boleh diubah.** Berkas `laptopPrice_1100.csv` tidak boleh diedit, ditimpa, dirapikan, atau diganti namanya. Semua perubahan ditulis sebagai kode di notebook dan hasilnya disimpan ke `data/processed/`. Siapa pun bisa memeriksa bahwa berkas masih asli dengan mencocokkan checksum:
 
@@ -127,6 +129,7 @@ Tidak ada data pribadi pada ke-20 kolom mentah maupun 22 kolom bersih. Setiap ba
 │   ├── Catatan_Perbandingan_Python_vs_KNIME_M4.pdf  catatan perbandingan M4 (3 halaman, grayscale)
 │   ├── Laporan_EDA_M5.pdf   laporan EDA akhir M5 (8 halaman + lampiran, grayscale)
 │   ├── Slide_Presentasi_Akhir_M5.pdf  slide presentasi akhir M5 (15 slide, 16:9, berwarna)
+│   ├── Catatan_Pembicara_M5.pdf  pembagian slide untuk 4 pembicara + catatan per slide
 │   └── figures/              gambar grayscale untuk notebook/laporan M2 (m2_*.png), M3 (m3_*.png), M4 (m4_*.png) dan M5 (m5_*.png)
 └── latihan_individu/         arsip praktikum P02–P05 tiap anggota (bukan data proyek)
 ```
