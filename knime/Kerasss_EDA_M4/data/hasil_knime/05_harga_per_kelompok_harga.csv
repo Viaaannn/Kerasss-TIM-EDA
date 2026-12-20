@@ -1,0 +1,4 @@
+"kelompok_harga","Mean(Price)","Median(Price)","Count*(Price)"
+"Bawah (Q1)",37889.13703703702,39490,270
+"Tengah (Q2-Q3)",65241.840445268994,63990,539
+"Atas (Q4)",135308.3592592593,119990,270

@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns="http://www.knime.org/2008/09/XMLConfig" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.knime.org/2008/09/XMLConfig http://www.knime.org/XMLConfig_2008_09.xsd" key="workflow.knime">
+    <entry key="created_by" type="xstring" value="5.12.1.v202611121756"/>
+    <entry key="created_by_nightly" type="xboolean" value="false"/>
+    <entry key="version" type="xstring" value="5.1.0"/>
+    <entry key="name" type="xstring" isnull="true" value=""/>
+    <config key="authorInformation">
+        <entry key="authored-by" type="xstring" value="Eka Nurviantoro"/>
+        <entry key="authored-when" type="xstring" value="2026-12-20 16:00:00 +0700"/>
+        <entry key="lastEdited-by" type="xstring" value="MSI DELTA"/>
+        <entry key="lastEdited-when" type="xstring" value="2026-12-20 15:22:53 +0700"/>
+    </config>
+    <entry key="customDescription" type="xstring" value="&lt;p&gt;Workflow KNIME M4 tim Kerasss: EDA dataset harga laptop (1.079 baris bersih). Empat metanode: Persiapan Data, Statistik Deskriptif, Korelasi, Visualisasi.&lt;/p&gt;"/>
+    <entry key="state" type="xstring" value="EXECUTED"/>
+    <config key="workflow_credentials"/>
+    <config key="annotations">
+        <config key="annotation_0">
+            <entry key="text" type="xstring" value="&lt;html&gt;&lt;body style=&quot;font-family:Arial;color:#1A1A1A;&quot;&gt;&lt;h1 style=&quot;font-size:16pt;margin:0 0 6px 0;&quot;&gt;M4 &amp;mdash; Workflow KNIME Tim Kerasss (EDA Laptop)&lt;/h1&gt;&lt;p style=&quot;font-size:10.5pt;margin:3px 0;&quot;&gt;Dataset: &lt;b&gt;data/laptopPrice_1100_bersih.csv&lt;/b&gt; (data bersih M2; 1.079 baris = 802 asli + 277 sintetis; 22 kolom) &amp;mdash; salinan identik dari &lt;b&gt;data/processed/&lt;/b&gt; repositori.&lt;/p&gt;&lt;p style=&quot;font-size:10.5pt;margin:3px 0;&quot;&gt;Pekerjaan yang sama dengan pipeline Python (notebook 03 &amp;amp; 04): persiapan data &amp;rarr; statistik deskriptif &amp;rarr; korelasi &amp;rarr; visualisasi.&lt;/p&gt;&lt;p style=&quot;font-size:10.5pt;margin:3px 0;&quot;&gt;Jalankan dengan &lt;b&gt;Execute All&lt;/b&gt;. Hasil angka ditulis ke &lt;b&gt;data/hasil_knime/&lt;/b&gt; (01&amp;ndash;11).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;"/>
+            <entry key="contentType" type="xstring" value="text/html"/>
+            <entry key="bgcolor" type="xint" value="15724527"/>
+            <entry key="x-coordinate" type="xint" value="30"/>
+            <entry key="y-coordinate" type="xint" value="10"/>
+            <entry key="width" type="xint" value="1150"/>
+            <entry key="height" type="xint" value="118"/>
+            <entry key="alignment" type="xstring" value="LEFT"/>
+            <entry key="borderSize" type="xint" value="12"/>
+            <entry key="borderColor" type="xint" value="8421504"/>
+            <entry key="defFontSize" type="xint" value="-1"/>
+            <entry key="annotation-version" type="xint" value="20230412"/>
+            <config key="styles"/>
+        </config>
+        <config key="annotation_1">
+            <entry key="text" type="xstring" value="&lt;html&gt;&lt;body style=&quot;font-family:Arial;font-size:10pt;color:#1A1A1A;&quot;&gt;&lt;p style=&quot;margin:0 0 3px 0;&quot;&gt;&lt;b&gt;Cara membaca kanvas:&lt;/b&gt; node persegi besar adalah &lt;b&gt;metanode&lt;/b&gt; (klik dua kali untuk melihat node di dalamnya). Metanode 1 menyiapkan tabel; keluarannya bercabang ke Metanode 2 (statistik), 3 (korelasi), dan 4 (visualisasi).&lt;/p&gt;&lt;p style=&quot;margin:0;&quot;&gt;&lt;b&gt;Konsistensi dengan Python:&lt;/b&gt; angka pembanding ada di notebook 03 &amp;amp; 04 serta catatan &lt;b&gt;reports/Catatan_Perbandingan_Python_vs_KNIME_M4.pdf&lt;/b&gt;. Perbedaan kecil (pembulatan, skewness sampel vs populasi, koreksi Yates 2x2, ambang kuartil tetap di Rule Engine) dijelaskan di catatan tersebut.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;"/>
+            <entry key="contentType" type="xstring" value="text/html"/>
+            <entry key="bgcolor" type="xint" value="16777215"/>
+            <entry key="x-coordinate" type="xint" value="30"/>
+            <entry key="y-coordinate" type="xint" value="700"/>
+            <entry key="width" type="xint" value="1150"/>
+            <entry key="height" type="xint" value="86"/>
+            <entry key="alignment" type="xstring" value="LEFT"/>
+            <entry key="borderSize" type="xint" value="10"/>
+            <entry key="borderColor" type="xint" value="8421504"/>
+            <entry key="defFontSize" type="xint" value="-1"/>
+            <entry key="annotation-version" type="xint" value="20230412"/>
+            <config key="styles"/>
+        </config>
+    </config>
+    <config key="nodes">
+        <config key="node_1">
+            <entry key="id" type="xint" value="1"/>
+            <entry key="node_settings_file" type="xstring" value="Persiapan Data (#1)/workflow.knime"/>
+            <entry key="node_is_meta" type="xboolean" value="true"/>
+            <entry key="node_type" type="xstring" value="MetaNode"/>
+            <entry key="ui_classname" type="xstring" value="org.knime.core.node.workflow.NodeUIInformation"/>
+            <config key="ui_settings">
+                <config key="extrainfo.node.bounds">
+                    <entry key="array-size" type="xint" value="4"/>
+                    <entry key="0" type="xint" value="80"/>
+                    <entry key="1" type="xint" value="340"/>
+                    <entry key="2" type="xint" value="-1"/>
+                    <entry key="3" type="xint" value="-1"/>
+                </config>
+            </config>
+        </config>
+        <config key="node_2">
+            <entry key="id" type="xint" value="2"/>
+            <entry key="node_settings_file" type="xstring" value="Statistik Deskriptif (#2)/workflow.knime"/>
+            <entry key="node_is_meta" type="xboolean" value="true"/>
+            <entry key="node_type" type="xstring" value="MetaNode"/>
+            <entry key="ui_classname" type="xstring" value="org.knime.core.node.workflow.NodeUIInformation"/>
+            <config key="ui_settings">
+                <config key="extrainfo.node.bounds">
+                    <entry key="array-size" type="xint" value="4"/>
+                    <entry key="0" type="xint" value="480"/>
+                    <entry key="1" type="xint" value="160"/>
+                    <entry key="2" type="xint" value="-1"/>
+                    <entry key="3" type="xint" value="-1"/>
+                </config>
+            </config>
+        </config>
+        <config key="node_3">
+            <entry key="id" type="xint" value="3"/>
+            <entry key="node_settings_file" type="xstring" value="Korelasi (#3)/workflow.knime"/>
+            <entry key="node_is_meta" type="xboolean" value="true"/>
+            <entry key="node_type" type="xstring" value="MetaNode"/>
+            <entry key="ui_classname" type="xstring" value="org.knime.core.node.workflow.NodeUIInformation"/>
+            <config key="ui_settings">
+                <config key="extrainfo.node.bounds">
+                    <entry key="array-size" type="xint" value="4"/>
+                    <entry key="0" type="xint" value="480"/>
+                    <entry key="1" type="xint" value="340"/>
+                    <entry key="2" type="xint" value="-1"/>
+                    <entry key="3" type="xint" value="-1"/>
+                </config>
+            </config>
+        </config>
+        <config key="node_4">
+            <entry key="id" type="xint" value="4"/>
+            <entry key="node_settings_file" type="xstring" value="Visualisasi (#4)/workflow.knime"/>
+            <entry key="node_is_meta" type="xboolean" value="true"/>
+            <entry key="node_type" type="xstring" value="MetaNode"/>
+            <entry key="ui_classname" type="xstring" value="org.knime.core.node.workflow.NodeUIInformation"/>
+            <config key="ui_settings">
+                <config key="extrainfo.node.bounds">
+                    <entry key="array-size" type="xint" value="4"/>
+                    <entry key="0" type="xint" value="480"/>
+                    <entry key="1" type="xint" value="520"/>
+                    <entry key="2" type="xint" value="-1"/>
+                    <entry key="3" type="xint" value="-1"/>
+                </config>
+            </config>
+        </config>
+    </config>
+    <config key="connections">
+        <config key="connection_0">
+            <entry key="sourceID" type="xint" value="1"/>
+            <entry key="destID" type="xint" value="3"/>
+            <entry key="sourcePort" type="xint" value="0"/>
+            <entry key="destPort" type="xint" value="0"/>
+        </config>
+        <config key="connection_1">
+            <entry key="sourceID" type="xint" value="1"/>
+            <entry key="destID" type="xint" value="2"/>
+            <entry key="sourcePort" type="xint" value="0"/>
+            <entry key="destPort" type="xint" value="0"/>
+        </config>
+        <config key="connection_2">
+            <entry key="sourceID" type="xint" value="1"/>
+            <entry key="destID" type="xint" value="4"/>
+            <entry key="sourcePort" type="xint" value="0"/>
+            <entry key="destPort" type="xint" value="0"/>
+        </config>
+    </config>
+    <config key="workflow_editor_settings">
+        <entry key="workflow.editor.snapToGrid" type="xboolean" value="false"/>
+        <entry key="workflow.editor.ShowGrid" type="xboolean" value="false"/>
+        <entry key="workflow.editor.gridX" type="xint" value="-1"/>
+        <entry key="workflow.editor.gridY" type="xint" value="-1"/>
+        <entry key="workflow.editor.zoomLevel" type="xdouble" value="1.0"/>
+        <entry key="workflow.editor.curvedConnections" type="xboolean" value="false"/>
+        <entry key="workflow.editor.connectionWidth" type="xint" value="1"/>
+    </config>
+</config>

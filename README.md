@@ -10,7 +10,7 @@ Program Studi Teknik Informatika, STT Terpadu Nurul Fikri · Semester Ganjil 202
 | Muhamad Yusuf Fathurrohman | 0110225153 |
 | Mulki Fahrudien | 0110225084 |
 
-Status: **M3 — Notebook EDA Tahap 1** (tag `m3`). M1 — Proposal dan akuisisi data dan M2 — Data Quality Report selesai (tag `m1`, `m2`).
+Status: **M4 — Workflow KNIME** (tag `m4`). M1 — Proposal dan akuisisi data, M2 — Data Quality Report, dan M3 — Notebook EDA Tahap 1 selesai (tag `m1`, `m2`, `m3`).
 
 ## Tujuan
 
@@ -41,6 +41,8 @@ Dataset tidak punya kolom tanggal, jadi "periode" berarti satu waktu pengambilan
 | Bukti M1 | [`reports/Proposal_M1.pdf`](reports/Proposal_M1.pdf) · [`reports/Bukti_Sumber_Lisensi_Data.pdf`](reports/Bukti_Sumber_Lisensi_Data.pdf) |
 | Laporan M2 | [`reports/Data_Quality_Report_M2.pdf`](reports/Data_Quality_Report_M2.pdf) |
 | Slide progres M3 | [`reports/Slide_Progres_M3.pdf`](reports/Slide_Progres_M3.pdf) |
+| Workflow KNIME M4 | [`knime/Kerasss_EDA_M4.knwf`](knime/Kerasss_EDA_M4.knwf) |
+| Catatan perbandingan M4 | [`reports/Catatan_Perbandingan_Python_vs_KNIME_M4.pdf`](reports/Catatan_Perbandingan_Python_vs_KNIME_M4.pdf) |
 | Kamus data | [`data_dictionary.md`](data_dictionary.md) |
 | Catatan pembersihan | [`cleaning_log.md`](cleaning_log.md) |
 
@@ -62,6 +64,14 @@ Berkas asli dari Kaggle berukuran 823 baris × 19 kolom; 823 baris itu sudah div
 - **Kepekaan terhadap baris sintetis:** seluruh analisis dilaporkan dengan 1.079 baris dan tanpa baris sintetis (`is_synthetic = 0`, n = 802), plus baris sintetis saja (n = 277). Selisih korelasi semua vs asli maksimum 0,041 poin (pada `Price–Generasi` yang dekat nol), ≤ 0,021 untuk pasangan utama; Cramér's V bergeser ≤ 0,017; uji kelompok searah. Klaim "merek masih berbeda setelah spesifikasi setara" dilemahkan menjadi hati-hati karena pada baris asli tanpa APPLE/AVITA hasilnya tidak nyata (p = 0,132).
 - **Slide progres** (`reports/Slide_Progres_M3.pdf`): 18 slide 16:9 grayscale murni untuk presentasi Pertemuan 8 (UTS), memuat posisi M3, data & pertanyaan, univariat, heatmap, dua scatter utama, grid scatter, crosstab + V, faceting, perancu, jawaban P1–P4, kepekaan, batas tafsiran, checklist, dan langkah berikutnya.
 - **Gambar (grayscale murni, 26 PNG di `reports/figures/`):** univariat `m3_univ_price.png`, `m3_univ_log_harga.png`, `m3_univ_ram.png`, `m3_univ_ssd.png`, `m3_univ_hdd.png`, `m3_univ_storage.png`, `m3_univ_gpu.png`, `m3_univ_gen.png`, `m3_univ_rating.png`, `m3_univ_nor.png`, `m3_univ_norev.png`, `m3_univ_kategorikal.png`; multivariat `m3_korelasi_heatmap.png`, `m3_scatter_price_ssd.png`, `m3_scatter_price_nor.png`, `m3_scatter_price_grid.png`, `m3_scatter_nonprice_grid.png`, `m3_crosstab_msoffice.png`, `m3_facet_price_ssd_weight.png`, `m3_facet_price_ram_proc.png`, `m3_facet_price_ssd_ram.png`, `m3_p1_profil_harga.png`, `m3_p2_harga_merek_segmen.png`, `m3_p3_rating_kelompok_harga.png`, `m3_p4_tambahan_harga.png`, `m3_p4_touchscreen_merek.png`.
+
+### Ringkasan hasil M4
+
+- **Workflow KNIME** ([`knime/Kerasss_EDA_M4.knwf`](knime/Kerasss_EDA_M4.knwf), dibuat dan dijalankan di KNIME Analytics Platform 5.12.1): 46 node dalam empat metanode beranotasi — Persiapan Data (3), Statistik Deskriptif (10), Korelasi (25), Visualisasi (8). Data masukan adalah salinan byte-identik `data/processed/laptopPrice_1100_bersih.csv` di folder data workflow (SHA-256 sama), semua path relatif (`knime.workflow.data`), dan *Execute All* selesai sekitar 6 detik tanpa galat.
+- **Keluaran 11 tabel CSV** (`data/hasil_knime/` di dalam workflow): `01_statistik_deskriptif` (12 kolom numerik), `02`–`05_harga_per_{merek,segmen,processor_brand,kelompok_harga}`, `06`–`07_korelasi_pearson_{pasangan,matriks}`, `08`–`09_korelasi_spearman_{pasangan,matriks}`, `10`–`11_korelasi_kategorikal_{pasangan,matriks}`.
+- **Konsistensi dengan Python (diverifikasi dengan pandas/scipy):** Pearson 45 pasangan r selisih maks 5,4e-15 (p 2,5e-13), matriks 10×10 7,8e-15; Spearman 45 pasangan ρ 2,8e-15 (p 2,6e-14), matriks 2,8e-15; Cramér's V 45 pasangan 1,1e-16 (p 9,4e-16); Statistics 12 kolom selisih maks 2,4e-7 (relatif 3e-15); GroupBy mean 8,7e-11, median dan count identik; kelompok harga 270/539/270.
+- **Perbedaan yang ditemukan dan dijelaskan di catatan perbandingan:** KNIME memakai skewness/kurtosis sampel (pandas) sedangkan scipy bawaan populasi (Price 2,372896 vs 2,369596; kurtosis 8,954036 vs 8,907042); `cramers_v` notebook memakai koreksi Yates untuk 2×2 sedangkan KNIME tidak (3 pasangan, V ≤ 0,0033); Rank Correlation KNIME membuang missing listwise sedangkan pandas/scipy pairwise (diselesaikan dengan empat cabang Rank Correlation + filter + Concatenate); ambang kuartil di-hardcode di Rule Engine; p yang sangat kecil ditulis 0 oleh KNIME.
+- **Dokumen:** [`reports/Catatan_Perbandingan_Python_vs_KNIME_M4.pdf`](reports/Catatan_Perbandingan_Python_vs_KNIME_M4.pdf) (3 halaman, grayscale murni) dan tangkapan layar workflow [`reports/figures/m4_workflow_knime.png`](reports/figures/m4_workflow_knime.png) (grayscale murni).
 
 **`data/raw/` tidak boleh diubah.** Berkas `laptopPrice_1100.csv` tidak boleh diedit, ditimpa, dirapikan, atau diganti namanya. Semua perubahan ditulis sebagai kode di notebook dan hasilnya disimpan ke `data/processed/`. Siapa pun bisa memeriksa bahwa berkas masih asli dengan mencocokkan checksum:
 
@@ -99,13 +109,14 @@ Tidak ada data pribadi pada ke-20 kolom mentah maupun 22 kolom bersih. Setiap ba
 │   ├── 03_univariate.ipynb   M3 — analisis univariat (selesai)
 │   ├── 04_multivariate.ipynb M3 — analisis bivariat dan multivariat (selesai)
 │   └── 05_advanced.ipynb     M5 — regresi, clustering, PCA
-├── knime/                    workflow .knwf (M4)
+├── knime/                    workflow KNIME M4 (Kerasss_EDA_M4.knwf + folder workflow siap eksekusi)
 ├── reports/
 │   ├── Proposal_M1.pdf
 │   ├── Bukti_Sumber_Lisensi_Data.pdf
 │   ├── Data_Quality_Report_M2.pdf
 │   ├── Slide_Progres_M3.pdf  slide presentasi progres M3 (18 slide, 16:9, grayscale)
-│   └── figures/              gambar grayscale untuk notebook/laporan M2 (m2_*.png) dan M3 (m3_*.png)
+│   ├── Catatan_Perbandingan_Python_vs_KNIME_M4.pdf  catatan perbandingan M4 (3 halaman, grayscale)
+│   └── figures/              gambar grayscale untuk notebook/laporan M2 (m2_*.png), M3 (m3_*.png) dan M4 (m4_*.png)
 └── latihan_individu/         arsip praktikum P02–P05 tiap anggota (bukan data proyek)
 ```
 
@@ -126,7 +137,7 @@ Jalankan notebook berurutan dengan **Restart & Run All**: `01_quality`, `02_clea
 - `02_cleaning.ipynb` membaca `data/raw/`, menjalankan 8 langkah pembersihan, memvalidasi hasil dengan `assert`, menyimpan `data/processed/laptopPrice_1100_bersih.csv`, dan menulis gambar ke `reports/figures/`. Notebook ini juga memverifikasi ulang bahwa `data/raw/` tidak berubah.
 - `03_univariate.ipynb` dan `04_multivariate.ipynb` hanya membaca `data/processed/laptopPrice_1100_bersih.csv` (checksum diverifikasi di awal), menulis 26 gambar `m3_*.png` ke `reports/figures/`, dan tidak mengubah data apa pun. Keduanya dijalankan setelah `02_cleaning.ipynb` dan dapat dijalankan ulang dari awal tanpa galat (Restart & Run All).
 - Semua path di notebook relatif terhadap folder `notebooks/` (`..`), sehingga dapat dijalankan dari clone baru tanpa penyesuaian. Versi pustaka dikunci di `requirements.txt` (pandas 2.2.3, numpy 2.1.3, matplotlib 3.9.2, seaborn 0.13.2, scipy 1.14.1, scikit-learn 1.5.2, jupyterlab 4.3.0).
-- Workflow KNIME (`knime/`) dijalankan setelah `02_cleaning`, karena memakai berkas di `data/processed/`.
+- Workflow KNIME (`knime/`) dijalankan setelah `02_cleaning`, karena memakai berkas di `data/processed/`. Cara menjalankan: buka `knime/Kerasss_EDA_M4.knwf` di KNIME Analytics Platform 5.12.1 (File → Import KNIME Workflow), lalu *Execute All*. Data masukan sudah disalin ke folder data workflow (byte identik dengan `data/processed/`), dan hasilnya ditulis ke `data/hasil_knime/` (11 CSV). Workflow menyimpan hasil eksekusi terakhir; untuk menguji dari nol gunakan *Reset All* lalu *Execute All*.
 
 ## Pembagian peran
 
@@ -153,7 +164,7 @@ Tugas M3: Koordinator memimpin penyusunan notebook EDA tahap 1, presentasi progr
 | M1 | `m1` | Selesai — proposal, kamus data, dataset awal, bukti sumber dan lisensi |
 | M2 | `m2` | Selesai — Data Quality Report, notebook diagnosis & cleaning, cleaning log, data bersih 1.079 × 22 |
 | M3 | `m3` | Selesai — notebook 03 (29 sel) & 04 (55 sel), 26 gambar grayscale, slide progres 18 halaman |
-| M4 | `m4` | Belum dikerjakan |
+| M4 | `m4` | Selesai — workflow KNIME 46 node (4 metanode), 11 keluaran CSV diverifikasi terhadap Python, catatan perbandingan 3 halaman, tangkapan layar workflow |
 | M5 | `m5` | Belum dikerjakan |
 
 ## Catatan
@@ -164,5 +175,6 @@ Tugas M3: Koordinator memimpin penyusunan notebook EDA tahap 1, presentasi progr
 - Anomali yang dipertahankan dan dilaporkan sebagai keterbatasan: 60 nilai `Price` ekstrem (dipertahankan), 50 baris generasi ke-11 ber-`os_bit` 32-bit, 2 Core i9 32-bit, 1 baris generasi ke-8 ber-DDR5, serta 16 baris kelebihan spesifikasi+harga dengan rating berbeda di luar 21 duplikat penuh.
 - Template resmi `TEMPLATE_Data_Quality_Report.docx` dan `cek_m2.py` tidak tersedia di folder proyek/FileFilenua saat pengerjaan; struktur laporan disusun mengikuti PANDUAN M2 dan validasi dilakukan dengan `assert` di `02_cleaning.ipynb`.
 - Seluruh gambar M3 dan slide `reports/Slide_Progres_M3.pdf` (PDF 16:9, 18 halaman) memakai palet grayscale murni (R = G = B) agar konsisten dengan dokumen M2.
+- Workflow KNIME M4 memakai path relatif (`knime.workflow.data`) sehingga dapat dipindahkan ke komputer lain; data masukan berada di dalam folder workflow dan berkas `data/raw/` tetap tidak tersentuh. Tangkapan layar workflow dan catatan perbandingan M4 juga grayscale murni.
 - Penggunaan AI generatif dicatat di [`AI_usage_log.md`](AI_usage_log.md).
 - Riwayat keputusan pembersihan selengkapnya ada di [`cleaning_log.md`](cleaning_log.md).
