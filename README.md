@@ -10,7 +10,7 @@ Program Studi Teknik Informatika, STT Terpadu Nurul Fikri · Semester Ganjil 202
 | Muhamad Yusuf Fathurrohman | 0110225153 |
 | Mulki Fahrudien | 0110225084 |
 
-Status: **M4 — Workflow KNIME** (tag `m4`). M1 — Proposal dan akuisisi data, M2 — Data Quality Report, dan M3 — Notebook EDA Tahap 1 selesai (tag `m1`, `m2`, `m3`).
+Status: **M5 - Produk Akhir** (tag `m5`). M1-M4 selesai (tag `m1`-`m4`).
 
 ## Tujuan
 
@@ -43,6 +43,8 @@ Dataset tidak punya kolom tanggal, jadi "periode" berarti satu waktu pengambilan
 | Slide progres M3 | [`reports/Slide_Progres_M3.pdf`](reports/Slide_Progres_M3.pdf) |
 | Workflow KNIME M4 | [`knime/Kerasss_EDA_M4.knwf`](knime/Kerasss_EDA_M4.knwf) |
 | Catatan perbandingan M4 | [`reports/Catatan_Perbandingan_Python_vs_KNIME_M4.pdf`](reports/Catatan_Perbandingan_Python_vs_KNIME_M4.pdf) |
+| Laporan EDA M5 | [`reports/Laporan_EDA_M5.pdf`](reports/Laporan_EDA_M5.pdf) |
+| Slide presentasi akhir M5 | [`reports/Slide_Presentasi_Akhir_M5.pdf`](reports/Slide_Presentasi_Akhir_M5.pdf) |
 | Kamus data | [`data_dictionary.md`](data_dictionary.md) |
 | Catatan pembersihan | [`cleaning_log.md`](cleaning_log.md) |
 
@@ -72,6 +74,13 @@ Berkas asli dari Kaggle berukuran 823 baris × 19 kolom; 823 baris itu sudah div
 - **Konsistensi dengan Python (diverifikasi dengan pandas/scipy):** Pearson 45 pasangan r selisih maks 5,4e-15 (p 2,5e-13), matriks 10×10 7,8e-15; Spearman 45 pasangan ρ 2,8e-15 (p 2,6e-14), matriks 2,8e-15; Cramér's V 45 pasangan 1,1e-16 (p 9,4e-16); Statistics 12 kolom selisih maks 2,4e-7 (relatif 3e-15); GroupBy mean 8,7e-11, median dan count identik; kelompok harga 270/539/270.
 - **Perbedaan yang ditemukan dan dijelaskan di catatan perbandingan:** KNIME memakai skewness/kurtosis sampel (pandas) sedangkan scipy bawaan populasi (Price 2,372896 vs 2,369596; kurtosis 8,954036 vs 8,907042); `cramers_v` notebook memakai koreksi Yates untuk 2×2 sedangkan KNIME tidak (3 pasangan, V ≤ 0,0033); Rank Correlation KNIME membuang missing listwise sedangkan pandas/scipy pairwise (diselesaikan dengan empat cabang Rank Correlation + filter + Concatenate); ambang kuartil di-hardcode di Rule Engine; p yang sangat kecil ditulis 0 oleh KNIME.
 - **Dokumen:** [`reports/Catatan_Perbandingan_Python_vs_KNIME_M4.pdf`](reports/Catatan_Perbandingan_Python_vs_KNIME_M4.pdf) (3 halaman, grayscale murni) dan tangkapan layar workflow [`reports/figures/m4_workflow_knime.png`](reports/figures/m4_workflow_knime.png) (grayscale murni).
+
+### Ringkasan hasil M5
+
+- **Notebook analisis lanjut** (`notebooks/05_advanced.ipynb`, 30 sel: 15 kode, 15 markdown): regresi eksploratif (`Price ~ ssd`: R² = 0,397; `log10(Price) ~ RAM + SSD + HDD + GPU`: R² = 0,587, adjusted 0,586), KMeans pada empat fitur spesifikasi yang diskalakan (k = 3; silhouette 0,478; tiga cluster: HDD ekonomis 254, SSD menengah 605, SSD atas 220; χ² terhadap kelompok harga = 292,72; p = 4,0e-62), dan PCA (2 komponen = 74,4% ragam; PC1 "kapasitas modern" ρ = 0,714 dengan harga vs PC2 0,192). Bagian deret waktu dihapus karena dataset tidak punya kolom waktu. Semua teknik diulang tanpa baris sintetis.
+- **Gambar M5 (grayscale murni, 7 PNG):** `m5_regresi_ssd_residual.png`, `m5_regresi_multivariat.png`, `m5_cluster_pilih_k.png`, `m5_cluster_profil.png`, `m5_cluster_vs_harga.png`, `m5_pca_scree.png`, `m5_pca_loading.png`.
+- **Laporan EDA akhir** ([`reports/Laporan_EDA_M5.pdf`](reports/Laporan_EDA_M5.pdf)): 9 halaman (8 halaman badan + 1 lampiran) mengikuti delapan bagian `PANDUAN_Struktur_Laporan_EDA.docx` - ringkasan, latar dan pertanyaan, data dan penyiapan, metode, tiga temuan (masing-masing satu grafik eksplanatori, satu paragraf, dan satu kalimat cara pemeriksaan), keterbatasan tiga jenis (cakupan, data, kesimpulan), rekomendasi dengan ukuran keberhasilan, dan lampiran. Memuat 5 grafik di badan dan 12 tabel.
+- **Slide presentasi akhir** ([`reports/Slide_Presentasi_Akhir_M5.pdf`](reports/Slide_Presentasi_Akhir_M5.pdf)): 15 slide 16:9 grayscale murni (posisi M5, pertanyaan, data, metode, tiga temuan, analisis lanjut, verifikasi KNIME, kepekaan, keterbatasan, rekomendasi, reproduktibilitas, penutup).
 
 **`data/raw/` tidak boleh diubah.** Berkas `laptopPrice_1100.csv` tidak boleh diedit, ditimpa, dirapikan, atau diganti namanya. Semua perubahan ditulis sebagai kode di notebook dan hasilnya disimpan ke `data/processed/`. Siapa pun bisa memeriksa bahwa berkas masih asli dengan mencocokkan checksum:
 
@@ -108,7 +117,7 @@ Tidak ada data pribadi pada ke-20 kolom mentah maupun 22 kolom bersih. Setiap ba
 │   ├── 02_cleaning.ipynb     M2 — pembersihan dan validasi (selesai)
 │   ├── 03_univariate.ipynb   M3 — analisis univariat (selesai)
 │   ├── 04_multivariate.ipynb M3 — analisis bivariat dan multivariat (selesai)
-│   └── 05_advanced.ipynb     M5 — regresi, clustering, PCA
+│   └── 05_advanced.ipynb     M5 — regresi eksploratif, clustering, PCA (selesai)
 ├── knime/                    workflow KNIME M4 (Kerasss_EDA_M4.knwf + folder workflow siap eksekusi)
 ├── reports/
 │   ├── Proposal_M1.pdf
@@ -116,7 +125,9 @@ Tidak ada data pribadi pada ke-20 kolom mentah maupun 22 kolom bersih. Setiap ba
 │   ├── Data_Quality_Report_M2.pdf
 │   ├── Slide_Progres_M3.pdf  slide presentasi progres M3 (18 slide, 16:9, grayscale)
 │   ├── Catatan_Perbandingan_Python_vs_KNIME_M4.pdf  catatan perbandingan M4 (3 halaman, grayscale)
-│   └── figures/              gambar grayscale untuk notebook/laporan M2 (m2_*.png), M3 (m3_*.png) dan M4 (m4_*.png)
+│   ├── Laporan_EDA_M5.pdf   laporan EDA akhir M5 (8 halaman + lampiran, grayscale)
+│   ├── Slide_Presentasi_Akhir_M5.pdf  slide presentasi akhir M5 (15 slide, 16:9, grayscale)
+│   └── figures/              gambar grayscale untuk notebook/laporan M2 (m2_*.png), M3 (m3_*.png), M4 (m4_*.png) dan M5 (m5_*.png)
 └── latihan_individu/         arsip praktikum P02–P05 tiap anggota (bukan data proyek)
 ```
 
@@ -132,10 +143,10 @@ jupyter lab
 ```
 
 Jalankan notebook berurutan dengan **Restart & Run All**: `01_quality`, `02_cleaning`, `03_univariate`, `04_multivariate`, `05_advanced`.
-
 - `01_quality.ipynb` hanya membaca `data/raw/laptopPrice_1100.csv`, memverifikasi SHA-256, dan menulis gambar ke `reports/figures/`. Tidak mengubah data apa pun.
 - `02_cleaning.ipynb` membaca `data/raw/`, menjalankan 8 langkah pembersihan, memvalidasi hasil dengan `assert`, menyimpan `data/processed/laptopPrice_1100_bersih.csv`, dan menulis gambar ke `reports/figures/`. Notebook ini juga memverifikasi ulang bahwa `data/raw/` tidak berubah.
 - `03_univariate.ipynb` dan `04_multivariate.ipynb` hanya membaca `data/processed/laptopPrice_1100_bersih.csv` (checksum diverifikasi di awal), menulis 26 gambar `m3_*.png` ke `reports/figures/`, dan tidak mengubah data apa pun. Keduanya dijalankan setelah `02_cleaning.ipynb` dan dapat dijalankan ulang dari awal tanpa galat (Restart & Run All).
+- `05_advanced.ipynb` membaca data bersih yang sama, menulis 7 gambar `m5_*.png`, dan memakai scikit-learn (KMeans, PCA, StandardScaler, LinearRegression) serta scipy. Tidak ada data yang diubah.
 - Semua path di notebook relatif terhadap folder `notebooks/` (`..`), sehingga dapat dijalankan dari clone baru tanpa penyesuaian. Versi pustaka dikunci di `requirements.txt` (pandas 2.2.3, numpy 2.1.3, matplotlib 3.9.2, seaborn 0.13.2, scipy 1.14.1, scikit-learn 1.5.2, jupyterlab 4.3.0).
 - Workflow KNIME (`knime/`) dijalankan setelah `02_cleaning`, karena memakai berkas di `data/processed/`. Cara menjalankan: buka `knime/Kerasss_EDA_M4.knwf` di KNIME Analytics Platform 5.12.1 (File → Import KNIME Workflow), lalu *Execute All*. Data masukan sudah disalin ke folder data workflow (byte identik dengan `data/processed/`), dan hasilnya ditulis ke `data/hasil_knime/` (11 CSV). Workflow menyimpan hasil eksekusi terakhir; untuk menguji dari nol gunakan *Reset All* lalu *Execute All*.
 
@@ -165,7 +176,7 @@ Tugas M3: Koordinator memimpin penyusunan notebook EDA tahap 1, presentasi progr
 | M2 | `m2` | Selesai — Data Quality Report, notebook diagnosis & cleaning, cleaning log, data bersih 1.079 × 22 |
 | M3 | `m3` | Selesai — notebook 03 (29 sel) & 04 (55 sel), 26 gambar grayscale, slide progres 18 halaman |
 | M4 | `m4` | Selesai — workflow KNIME 46 node (4 metanode), 11 keluaran CSV diverifikasi terhadap Python, catatan perbandingan 3 halaman, tangkapan layar workflow |
-| M5 | `m5` | Belum dikerjakan |
+| M5 | `m5` | Selesai — notebook 05 (regresi, clustering, PCA), laporan EDA akhir (8 halaman + lampiran), slide presentasi akhir 15 halaman |
 
 ## Catatan
 
